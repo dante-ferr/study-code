@@ -16,7 +16,7 @@ test: compile
 			echo "PASS: $$base"; \
 		else \
 			echo "FAIL: $$base"; \
-			echo "--- esperado ---"; cat $$expected; \
+			echo "--- esperado ---"; cat $$expected; echo; \
 			echo "--- obtido ---"; echo "$$actual"; \
 			ok=0; \
 		fi; \

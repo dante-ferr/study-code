@@ -6,3 +6,4 @@ exercises/*/parser.tab.c
 exercises/*/parser.tab.h
 exercises/*/*.tab.c
 exercises/*/*.tab.h
+exercises/*/symtab_test

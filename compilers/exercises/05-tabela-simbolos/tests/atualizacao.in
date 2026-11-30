@@ -1,0 +1,4 @@
+SET x 10
+GET x
+SET x 99
+GET x

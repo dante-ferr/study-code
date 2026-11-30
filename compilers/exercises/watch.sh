@@ -1,8 +1,22 @@
 #!/usr/bin/env bash
 # Observa o exercicio atual e, quando "make test" passar, avanca para o
 # proximo automaticamente (estilo `rustlings watch`).
+#
+# Importante: bash le um script interpretado aos poucos, direto do arquivo,
+# enquanto executa. Se o CONTEUDO DESTE ARQUIVO mudar enquanto o processo
+# esta rodando (por exemplo, alguem editando watch.sh), a leitura pode
+# desincronizar e o processo passa a executar lixo — o que pode ate
+# corromper o terminal. Por isso este script se auto-reinicia (via `exec`)
+# sempre que detecta que o proprio arquivo mudou, em vez de continuar
+# rodando com o conteudo antigo.
 set -uo pipefail
-cd "$(dirname "$0")"
+SCRIPT_PATH=$(readlink -f "$0")
+cd "$(dirname "$SCRIPT_PATH")"
+
+self_hash() {
+    md5sum "$SCRIPT_PATH" | cut -d' ' -f1
+}
+SELF_HASH=$(self_hash)
 
 PROGRESS_FILE=.progress
 
@@ -22,6 +36,13 @@ hash_of() {
 waiting_message_shown=0
 
 while true; do
+    if [[ "$(self_hash)" != "$SELF_HASH" ]]; then
+        echo ""
+        echo "watch.sh mudou no disco — reiniciando para evitar execucao inconsistente..."
+        sleep 0.3
+        exec "$SCRIPT_PATH"
+    fi
+
     mapfile -t EXERCISES < <(list_exercises)
 
     if [[ ${#EXERCISES[@]} -eq 0 ]]; then
@@ -45,6 +66,13 @@ while true; do
     last_hash=""
 
     while true; do
+        if [[ "$(self_hash)" != "$SELF_HASH" ]]; then
+            echo ""
+            echo "watch.sh mudou no disco — reiniciando para evitar execucao inconsistente..."
+            sleep 0.3
+            exec "$SCRIPT_PATH"
+        fi
+
         current_hash=$(hash_of "$dir")
         if [[ "$current_hash" != "$last_hash" ]]; then
             last_hash="$current_hash"

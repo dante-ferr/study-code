@@ -1,0 +1,27 @@
+.PHONY: compile test clean
+
+compile: BINARIO
+
+BINARIO: lexer.l
+	flex -o lexer.c lexer.l
+	gcc -o BINARIO lexer.c
+
+test: compile
+	@ok=1; \
+	for infile in tests/*.in; do \
+		base=$$(basename $$infile .in); \
+		expected="tests/$$base.ora"; \
+		actual=$$(./BINARIO < $$infile); \
+		if [ "$$actual" = "$$(cat $$expected)" ]; then \
+			echo "PASS: $$base"; \
+		else \
+			echo "FAIL: $$base"; \
+			echo "--- esperado ---"; cat $$expected; echo; \
+			echo "--- obtido ---"; echo "$$actual"; \
+			ok=0; \
+		fi; \
+	done; \
+	[ $$ok -eq 1 ] && echo "Todos os testes passaram." || (echo "Alguns testes falharam."; exit 1)
+
+clean:
+	rm -f BINARIO lexer.c

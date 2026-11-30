@@ -7,6 +7,16 @@
 > aqui ou nos arquivos referenciados — em especial, **não refaça o roteiro
 > do zero**: olhe a seção "Progresso" para saber exatamente onde parou.
 
+## Próximo passo imediato
+
+Se o usuário disser só **"faça o próximo exercício"**: `05-tabela-simbolos`
+já foi **resolvido pelo usuário**. O próximo a **criar** é
+**`exercises/06-bison-comandos`** (ver roadmap na seção "Progresso" e o
+checklist da skill `mata61-prep-repo`, carregada automaticamente deste
+repositório — ver nota em "Como criar um novo exercício" abaixo). Não
+pergunte confirmação sobre o que fazer — isso já está decidido; só
+pergunte se algo técnico for ambíguo na hora de montar o exercício.
+
 ## Objetivo deste repositório
 
 Preparar a Prova 1 da disciplina MATA61 (prova em **2026-12-02**), praticando
@@ -50,13 +60,13 @@ professora** (`references/prova-anterior-P1-extensao-E2.md` e
 - **Conclusão prática**: o formato real da prova tende a ser "pegue um
   exercício de parser que vocês já fizeram e estenda com comandos/variáveis/
   tipos", não um exercício isolado do zero. Isso significa que, além da
-  sintaxe pura de flex/bison (exercícios 01-03, já feitos), **vale a pena
-  treinar**: comentários e strings no lexer, uma tabela de símbolos simples
-  em C, comandos de atribuição e `print` em bison (lista de comandos, não só
-  uma expressão), e funções pré-definidas sobre strings. Isso é mais
-  importante para o formato real da prova do que, por exemplo, otimizar a
-  construção de AST (E5) ou análise ascendente formal (E3/SLR), que não
-  aparecem nos enunciados de prova anteriores.
+  sintaxe pura de flex/bison (exercícios 01-04, já feitos), **vale a pena
+  treinar**: uma tabela de símbolos simples em C, comandos de atribuição e
+  `print` em bison (lista de comandos, não só uma expressão), e funções
+  pré-definidas sobre strings. Isso é mais importante para o formato real
+  da prova do que, por exemplo, otimizar a construção de AST (E5) ou
+  análise ascendente formal (E3/SLR), que não aparecem nos enunciados de
+  prova anteriores.
 - **Não temos certeza de que a prova deste semestre repete exatamente esse
   formato** (datas/conteúdo podem diferir), mas é a melhor pista concreta
   que temos, bem mais específica do que só "é estilo E1/E2/E4/E5". Se
@@ -68,19 +78,34 @@ professora** (`references/prova-anterior-P1-extensao-E2.md` e
 - Exercícios pequenos e isolados por tópico de sintaxe, crescendo em
   complexidade — mas **sem seguir um roteiro rígido**: perguntas e desvios
   do usuário durante o estudo têm prioridade sobre completar a lista.
-  Os exercícios ficam em `exercises/NN-nome/`, cada um com `README.md`
-  (enunciado + dicas, sem solução pronta), um `Makefile` (`make compile`,
-  `make test`) e um skeleton de código com lacunas/TODOs para completar.
-  **Cada `README.md` de exercício deve ser autossuficiente** — o usuário
-  pretende abrir um chat/agente novo para cada próximo exercício, então o
-  exercício não pode depender de contexto de uma conversa anterior; o que
-  não estiver no `README.md` do exercício ou aqui no `AGENTS.md` está
-  perdido para um agente novo.
+- **Cada exercício novo deve ser autossuficiente**: o usuário abre um
+  chat/agente novo pra cada próximo exercício, então nada pode depender de
+  contexto de uma conversa anterior. O que não estiver no `README.md` do
+  exercício ou aqui no `AGENTS.md` está perdido para um agente novo.
 - Toolchain confirmada disponível neste ambiente: flex 2.7.6, bison 3.8.2,
   gcc, make.
 - Resolver dúvidas teóricas conversando, não só lendo PDF — usar os
   materiais de `references/` como apoio quando preciso (ver
   `references/README.md` para o índice comentado de cada arquivo).
+
+## Como criar um novo exercício (checklist para um agente novo)
+
+**O checklist completo e as lições operacionais vivem agora na skill
+[`.claude/skills/mata61-prep-repo/SKILL.md`](.claude/skills/mata61-prep-repo/SKILL.md)**
+(carregada automaticamente neste repositório porque está em
+`.claude/skills/`) — siga "Passo 1 — criar o próximo exercício" e a seção
+"Lições operacionais" lá. Não duplique esse conteúdo aqui; se o processo
+mudar, atualize a skill, não este arquivo.
+
+Use os templates da skill (`templates/Makefile.flex.template`,
+`templates/Makefile.bison.template`, `templates/EXERCISE_README.template.md`)
+como ponto de partida para cada novo exercício, em vez de copiar de um
+exercício existente.
+
+O que permanece específico deste repositório (e por isso fica aqui, não na
+skill): o roadmap concreto na seção "Progresso" abaixo, o "Próximo passo
+imediato" no topo, e o cronograma. A skill só sabe o processo genérico —
+quem decide o que vem a seguir é este arquivo.
 
 ## Progresso
 
@@ -94,34 +119,38 @@ professora** (`references/prova-anterior-P1-extensao-E2.md` e
       E1-parte2: códigos de token, números reais, erro léxico).
 - [x] 2026-11-30 — `exercises/watch.sh` criado (observa o exercício atual e
       avança automaticamente quando os testes passam, estilo
-      `rustlings watch`); depois ajustado para limpar o scrollback do
-      terminal (`\033[3J`) a cada rodada e, ao concluir todos os exercícios
-      disponíveis, **ficar aguardando** em vez de encerrar o processo.
-- [x] 2026-11-30 — `exercises/03-bison-intro` criado (calculadora com
-      bison + flex: `%union`, `%token`, `%left`/`%right`, precedência,
-      `$$`/`$1`/`$3`, `yyparse()`).
-  - **Em andamento, com um problema a corrigir**: no `parser.y`, o TODO 1
-    foi preenchido como 4 linhas separadas (`%left PLUS` / `%left MINUS` /
-    `%left TIMES` / `%left DIV`), o que cria 4 níveis de prioridade
-    diferentes em vez de 2 (PLUS/MINUS deveriam estar juntos numa linha, e
-    TIMES/DIV juntos noutra — foi explicado ao usuário, falta ele corrigir).
-    O TODO 2 (soma) já está certo (`$$ = $1 + $3;`), mas sobrou o comentário
-    `/* TODO 2: ... */` do lado — não atrapalha a compilação, mas pode ser
-    limpo. TODOs 3-5 (subtração, multiplicação, divisão) ainda estão vazios.
+      `rustlings watch`); ajustado depois para limpar o scrollback do
+      terminal a cada rodada, ficar aguardando (em vez de encerrar) quando
+      não há mais exercícios, e se auto-reiniciar quando o próprio arquivo
+      muda no disco (ver "Lições operacionais").
+- [x] 2026-11-30 — `exercises/03-bison-intro` criado e **resolvido pelo
+      usuário** (calculadora com bison + flex: `%union`, `%token`,
+      `%left`/`%right`, precedência, `$$`/`$1`/`$3`, `yyparse()`).
 - [x] 2026-11-30 — usuário anexou `references/prova-anterior-P1-*.md` e
       `references/prova-anterior-P2-*.md` (provas de semestres anteriores);
-      roteiro abaixo atualizado por causa disso (ver seção acima).
+      roteiro atualizado por causa disso (ver seção "O que a prova
+      realmente cobra").
 - [x] 2026-11-30 — arquivos de `references/` renomeados para nomes
       autoexplicativos (ver `references/README.md` para o índice).
-- [ ] Terminar `exercises/03-bison-intro` (corrigir TODO 1, preencher
-      TODOs 3-5).
-- [ ] `exercises/04-flex-comentarios-strings` — estender um lexer com
-      comentários de uma linha e literais de string entre aspas (base do
-      que a Prova 1 anterior pedia).
-- [ ] `exercises/05-tabela-simbolos` — tabela de símbolos simples em C
-      (array ou lista ligada nome→valor), usada por um parser bison para
-      guardar variáveis.
-- [ ] `exercises/06-bison-comandos` — lista de comandos em bison: comando
+- [x] 2026-11-30 — `exercises/04-flex-comentarios-strings` criado e
+      **resolvido pelo usuário** (identificadores, strings entre aspas com
+      o truque `%.*s` de substring, comentários `\\` até o fim da linha
+      com regra escrita do zero pelo usuário, incluindo o escaping de
+      barra invertida em regex do flex).
+- [x] 2026-11-30 — corrigido bug de formatação nos `Makefile` de todos os
+      exercícios (ver "Lições operacionais").
+- [x] 2026-11-30 — `exercises/05-tabela-simbolos` criado e **resolvido
+      pelo usuário** (C puro, sem flex/bison: array `Symbol` nome→valor
+      inteiro, busca linear com `strcmp`; `symtab_lookup`/`symtab_set`/
+      `symtab_get`). Dois erros comuns de C que vale lembrar se a dúvida
+      voltar: (1) `*out_value = x` vs `out_value = x` — sem o `*` você
+      sobrescreve o ponteiro em vez do inteiro apontado; (2) comparar o
+      retorno de uma busca com `if (lookup_i)` em vez de
+      `if (lookup_i != -1)` — `0` (índice válido) é falsy e `-1` (não
+      achou) é truthy, então o teste fica invertido pro primeiro símbolo
+      inserido.
+- [ ] **`exercises/06-bison-comandos`** ← próximo exercício a criar.
+      Lista de comandos em bison: comando
       de atribuição (`var = expr;`) e comando `print`, usando a tabela de
       símbolos do exercício anterior.
 - [ ] `exercises/07-bison-strings-funcoes` — strings como segundo tipo de
@@ -138,13 +167,13 @@ professora** (`references/prova-anterior-P1-extensao-E2.md` e
 
 ## Cronograma sugerido (hoje 2026-11-30 até a prova em 2026-12-02)
 
-- **Hoje (30/11):** sintaxe de flex (exercícios 01 e 02, feitos) + bison
-  básico com precedência (exercício 03, terminar) + revisão teórica rápida
-  (tokens, gramáticas, derivação).
-- **01/12 (dia inteiro):** o novo foco, por causa do achado das provas
-  anteriores — comentários/strings no lexer, tabela de símbolos, comandos
-  de atribuição/print em bison, funções sobre strings (exercícios 04-07).
-  Se sobrar tempo: AST (E5) e remoção de recursão à esquerda (E2).
+- **Hoje (30/11):** sintaxe de flex (exercícios 01-02) + bison básico com
+      precedência (03) + comentários/strings no lexer (04) — todos feitos
+      — + revisão teórica rápida (tokens, gramáticas, derivação).
+- **01/12 (dia inteiro):** o foco por causa do achado das provas
+  anteriores — tabela de símbolos, comandos de atribuição/print em bison,
+  funções sobre strings (exercícios 05-07). Se sobrar tempo: AST (E5) e
+  remoção de recursão à esquerda (E2).
 - **01/12 (noite) ou manhã de 02/12:** simulado curto no formato
   "estenda o parser" (igual à prova anterior), revisão dos pontos que
   ainda travarem.
@@ -160,6 +189,8 @@ inteira de cara) é o que torna isso viável no tempo disponível.
 ```
 compilers/
   AGENTS.md              — este arquivo (fonte de verdade do progresso/roteiro)
+  .claude/skills/mata61-prep-repo/ — skill com o checklist/templates genéricos (ver acima)
+  .gitignore              — ignora binarios/arquivos .tab.c|.tab.h/lexer.c gerados
   references/
     README.md             — índice comentado de cada arquivo de referência
     cronograma-sigaa.txt   — cronograma do semestre (datas, prova em 02/12)
@@ -174,7 +205,10 @@ compilers/
     .progress               — índice (0-based) do exercício atual p/ watch.sh
     01-flex-intro/          — sintaxe básica de flex [feito]
     02-flex-tokens/         — tokenizador (espelha E1) [feito]
-    03-bison-intro/         — calculadora com bison [em andamento]
+    03-bison-intro/         — calculadora com bison [feito]
+    04-flex-comentarios-strings/ — identificadores, strings, comentários [feito]
+    05-tabela-simbolos/     — tabela de símbolos em C puro [feito]
+    06-bison-comandos/      — (a criar — próximo)
     ...
 ```
 
@@ -192,9 +226,7 @@ Ou, de forma automática (estilo `rustlings watch`), de dentro de
 ./watch.sh
 ```
 
-O `watch.sh` observa os arquivos `.l`/`.y`/`.c`/`.h` do exercício atual
-(índice guardado em `exercises/.progress`), roda `make test` a cada mudança
-salva, limpa o terminal (inclusive o scrollback) a cada rodada, e avança
-automaticamente para o próximo exercício assim que os testes passarem. Se
-não houver mais exercícios com `Makefile` depois do atual, ele fica
-aguardando em vez de encerrar.
+Esse `watch.sh` é uma cópia do template da skill `mata61-prep-repo`
+(`.claude/skills/mata61-prep-repo/templates/watch.sh`) — comportamento e
+avisos de uso (especialmente sobre não editá-lo enquanto roda) estão
+documentados lá, não aqui.
