@@ -1,0 +1,157 @@
+Não houve aula (19/08/2026 - 24/08/2026)
+Aguardando finalização do processo de matrícula em 2026.2
+
+  Capítulo sobre análise léxica
+Livro - Douglas Thain
+  Cap 4 - Analise Ascendente
+SemComp 2026 (24/08/2026 - 24/08/2026)
+Apresentação de palestra no SemComp 2026:
+
+
+
+Slides:
+
+https://doi.org/10.5281/zenodo.22085476
+
+Introdução à Compilação de Programas (26/08/2026 - 26/08/2026)
+1. Introdução à Compilação de Programas:
+
+Conceitos básicos e funcionalidades;
+Partes de um compilador;
+Fases de Análise e Síntese.
+   Portal - https://mata61-ic-ufba.github.io/20262/index
+Não Haverá Aula (31/08/2026)
+Análise léxica. Conceitos básicos. (02/09/2026 - 09/09/2026)
+2. Análise Léxica
+
+- Conceitos básicos (tokens, lexemas, etc.);
+
+- Especificação e reconhecimento de linguagens regulares;
+
+- Implementação e geração de analisadores léxicos.
+
+
+
+https://www3.nd.edu/~dthain/compilerbook/chapter3.pdf
+
+Exercício 1 - Análise Léxica (09/09/2026 - 16/09/2026)
+Aula Remota.
+
+Coloquei arquivos na Pasta MATA60.
+
+Aula prática: 16/9
+
+  Livro sobre Flex
+Ler capítulo 2.
+  Slides sobre análise léxica
+Análise sintática. Análise sintática descendente (21/09/2026 - 23/09/2026)
+2. Análise Sintática
+
+a. Conceitos básicos (derivação, árvores sintáticas, ambiguidade, etc.)
+
+
+
+b. Especificação e reconhecimento de linguagens livres de contexto
+
+
+
+Material:
+
+https://www.dropbox.com/scl/fi/kzej3vu005rr9e1axr27u/AULA3.2-analise-descendente.pdf?rlkey=zj8pg2onfczg3n087n4mka4db&st=kz9lwtpp&dl=0
+
+   Exercício E2 - Análise Sintática
+  AULA3.1-a-analise-sintatica.pdf
+  Análise Sintática - Conceitos
+  Análise Descendente / LL
+Análise LL(1) (28/09/2026 - 30/09/2026)
+Conceitos de análise LL(1). Conjuntos nullable, first e follow. Construção de tabela LL(1).
+
+
+
+
+
+  Análise Descendente / LL
+Análise Descendente (28/09/2026)
+Análise sintática descendente.
+
+
+
+SLIDES na pasta da disciplina (Materiais).
+
+Exercício 2 - Análise Sintática Descendente (30/09/2026 - 07/10/2026)
+- Análise descendente recursiva
+
+Não Haverá Aula (05/10/2026)
+Boa tarde,
+
+Cancelo a aula de hoje.
+
+Assim que possível, recomendo leitura e uma atividade.
+
+
+
+Christina
+
+Análise Sintática Ascendente - Exercício 3 (07/10/2026 - 14/10/2026)
+Conceitos.
+
+Análise SLR.
+
+Exercício - Análise Sintática 2
+
+  Análise Sintática Ascendente
+FERIADO (12/10/2026)
+Não Haverá Aula
+
+Apresentação da linguagem do M1 (14/10/2026 - 14/10/2026)
+Formulário de avaliação:
+
+https://forms.gle/K4WrPPTBa43HzvUp6
+
+    M1 - Especificação de LP
+Inicia em 14/10/2026 às 15h 40 e finaliza em 14/10/2026 às 18h 30
+Apresentação da linguagem do M1 (parte 2) (19/10/2026 - 19/10/2026)
+Apresentação da linguagem do M1 - parte 2
+
+    M2 - Análise Léxica e Sintática (sem ações semânticas)
+Inicia em 09/11/2026 às 0h 0 e finaliza em 23/11/2026 às 23h 59
+Exercício 4 - Bison na prática (21/10/2026 - 21/10/2026)
+Exercício 4 - Análise Sintática com Bison
+
+Exercício 5 - Construção da AST - Tradução dirigida por sintaxe (26/10/2026 - 26/10/2026)
+Exercício 5 - Construção da AST - Tradução dirigida por sintaxe
+
+   E5 - Geração de AST para expressões
+Não Haverá Aula - FERIADO (28/10/2026)
+Dia do Servidor Público.
+
+
+
+
+
+FERIADO (02/11/2026 - 02/11/2026)
+Tradução dirigida por sintaxe - Construção de AST (11/11/2026 - 11/11/2026)
+Exercício E5
+
+Bison: %union e %type
+
+    M2 - parte 2 - Análise Sintática com criação de AST
+Inicia em 18/11/2026 às 0h 0 e finaliza em 06/12/2026 às 23h 59
+Análise Semântica (16/11/2026 - 18/11/2026)
+Análise semântica e verificação de tipos.
+
+
+
+  análise semântica
+capítulo 7 - livro de Douglas Thain
+  ch07-2ed-Semantics-Thain-CompilerBook.pdf
+Representação de valores em tipagem dinâmica (23/11/2026 - 25/11/2026)
+Ambientes de execução e organização de memória.
+
+Geração dinâmica de código (30/11/2026 - 02/12/2026)
+Prova 1 (02/12/2026 - 02/12/2026)
+Todo o assunto.
+
+Panorama de Geração de Código (07/12/2026 - 09/12/2026)
+Apresentação de trabalhos (16/12/2026 - 16/12/2026)
+Apresentação das equipes (Presencial).

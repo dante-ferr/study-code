@@ -1,0 +1,8 @@
+# artefatos gerados por flex/bison e pelos binarios compilados nos exercicios
+exercises/*/lexer
+exercises/*/lexer.c
+exercises/*/calc
+exercises/*/parser.tab.c
+exercises/*/parser.tab.h
+exercises/*/*.tab.c
+exercises/*/*.tab.h
