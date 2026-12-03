@@ -1,0 +1,3 @@
+SET x 10
+GET x
+GET z

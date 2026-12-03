@@ -1,0 +1,181 @@
+# {{NOME_DISCIPLINA}} — guia de estudo
+
+> **Se você é um agente/chat novo continuando este trabalho (sem memória da
+> conversa que criou este arquivo): leia este documento inteiro antes de
+> fazer qualquer coisa.** Ele é a fonte de verdade do que já foi decidido,
+> o que já foi feito, e o que vem a seguir. Não presuma nada que não esteja
+> aqui ou nos arquivos referenciados — em especial, **não refaça o roteiro
+> do zero**: olhe a seção "Progresso" para saber exatamente onde parou.
+
+## Próximo passo imediato
+
+{{Preencha aqui, sempre: qual é o exercício já resolvido mais recente e
+qual é o próximo exercício a CRIAR. Isso evita que um agente novo pergunte
+"o que eu faço?" a cada conversa — a resposta já deve estar aqui.}}
+
+## Objetivo deste repositório
+
+Preparar a prova de {{NOME_DISCIPLINA}} (prova em {{DATA_DA_PROVA}}),
+praticando na prática a sintaxe de **flex** e **bison** através de
+exercícios pequenos e progressivos, no estilo
+[rustlings](https://github.com/rust-lang/rustlings): cada exercício é um
+projeto minúsculo, isolado, que compila/roda contra testes automáticos, e
+evolui para exercícios mais elaborados conforme os conceitos são dominados.
+
+Ponto de partida: {{descreva o nível de experiência prévio com
+flex/bison/teoria de compiladores}}.
+
+## O que a prova realmente cobra
+
+{{Preencha com o que você souber sobre o formato real da prova — slides,
+exercícios oficiais do curso, provas de semestres anteriores se tiver
+acesso a elas. Quanto mais específico (não só "é sobre lexer/parser", mas
+"pede para estender um parser de expressões com comandos de atribuição e
+tabela de símbolos", por exemplo), melhor o roteiro de exercícios fica.
+Veja `references/exam-format-insight.md` neste pacote para um resumo
+(já generalizado, sem copiar o enunciado original) do que foi observado em
+provas anteriores da mesma disciplina — pode servir de ponto de partida,
+mas **confirme/ajuste com o material que você tiver**, pois formato pode
+mudar de semestre pra semestre.}}
+
+## Como estudamos
+
+- Exercícios pequenos e isolados por tópico de sintaxe, crescendo em
+  complexidade — mas **sem seguir um roteiro rígido**: perguntas e desvios
+  durante o estudo têm prioridade sobre completar a lista.
+- **Cada exercício novo deve ser autossuficiente**: a ideia é poder abrir um
+  chat/agente novo pra cada próximo exercício, então nada pode depender de
+  contexto de uma conversa anterior. O que não estiver no `README.md` do
+  exercício ou aqui no `AGENTS.md` está perdido para um agente novo.
+- Toolchain necessária: flex, bison, gcc, make — confirme as versões
+  disponíveis no seu ambiente (`flex --version`, `bison --version`) e
+  registre aqui se algo relevante depender de versão.
+- Resolver dúvidas teóricas conversando, não só lendo PDF/slides — usar os
+  materiais de `references/` como apoio quando preciso.
+
+## Como criar um novo exercício (checklist)
+
+Siga exatamente o padrão dos exercícios já existentes (leia um deles como
+referência antes de criar o próximo). Passos:
+
+1. **Decida o escopo** a partir do roadmap na seção "Progresso" abaixo —
+   normalmente já está decidido qual é o próximo exercício e o que ele deve
+   cobrir.
+2. `mkdir -p exercises/NN-nome/tests`.
+3. **Monte a solução completa num diretório de rascunho primeiro** (fora
+   do repositório — ex: num scratchpad), compile e rode pra confirmar que o
+   comportamento esperado é exatamente o que vai ser pedido no exercício
+   (especialmente saída exata de `printf`, comportamento de regras
+   ambíguas do flex, etc.) — **antes** de escrever os `.ora` de teste. Isso
+   evita criar testes com saída esperada errada.
+4. Escreva o `README.md` do exercício (ver
+   `templates/EXERCISE_README.template.md` neste pacote): objetivo,
+   tabela/convenções (se houver), explicação do(s) conceito(s) novo(s) com
+   exemplos, e a lista de lacunas/TODOs (sem dar a resposta pronta, mas com
+   dica suficiente pra alguém sem prática conseguir deduzir).
+5. Escreva o skeleton (`.l`/`.y`) com `/* TODO N: ... */` nas lacunas.
+   - Lacunas simples: dê a regex pronta, deixe só a ação em branco.
+   - Lacunas abertas (quando o objetivo é praticar escrever a regex/regra
+     toda): use uma **linha indentada** dentro da seção de regras do flex
+     para o comentário placeholder — uma linha que começa com espaço/tab
+     dentro da seção `%%...%%` do flex é copiada como código C, **não** é
+     interpretada como regra, então não quebra a compilação. Uma linha de
+     comentário **não indentada** vira erro de sintaxe do flex (ela é
+     interpretada como tentativa de regra).
+   - O skeleton deve **compilar** mesmo com os TODOs vazios sempre que
+     possível (ações vazias compilam bem em flex). Para bison, às vezes não
+     vai compilar até o TODO de precedência ser preenchido — tudo bem, o
+     próprio erro do bison ("símbolo X não definido") já ajuda a pessoa a
+     entender o que falta.
+6. Copie `templates/Makefile.flex.template` ou
+   `templates/Makefile.bison.template` deste pacote (ajustando só os nomes
+   de arquivo/binário, substituindo `BINARIO` pelo nome real). **Atenção**:
+   os `.ora` não têm quebra de linha final (de propósito, pra bater exato
+   com a saída), então o `Makefile` precisa de um `echo` extra depois do
+   `cat $$expected` no bloco de FAIL, senão "esperado" e "obtido" colam na
+   mesma linha no terminal — os templates já incluem esse `echo`, não
+   remova.
+7. Escreva os `.in`/`.ora` em `tests/`, usando a saída real que você
+   confirmou no passo 3.
+8. **Valide o skeleton** (com TODOs vazios) rodando `make test` dentro do
+   diretório do exercício: deve compilar (quando possível) e **falhar** nos
+   testes de forma previsível. Se der erro de compilação inesperado (não
+   relacionado aos TODOs), corrija o skeleton.
+9. Aponte o `watch.sh` pro novo exercício: `echo N > exercises/.progress`,
+   onde `N` é o índice 0-based do novo exercício na lista ordenada de
+   diretórios com `Makefile` (ou seja, quantos exercícios já foram
+   concluídos antes dele).
+10. Atualize a seção "Progresso" deste `AGENTS.md`: marque o exercício
+    anterior como resolvido (se for o caso) e adicione uma entrada para o
+    novo exercício criado, e atualize "Próximo passo imediato" no topo.
+11. Não dê commit a menos que seja pedido explicitamente.
+
+## Lições operacionais (não repita esses erros)
+
+- **Nunca edite `exercises/watch.sh` sem saber se ele pode estar rodando**:
+  bash lê um script interpretado aos poucos, direto do disco, enquanto
+  executa. Editar o arquivo com o processo rodando pode dessincronizar a
+  leitura e corromper a execução (e até o terminal). Por isso o script já
+  se auto-detecta e se auto-reinicia (`exec`) quando o próprio conteúdo
+  muda — não precisa avisar pra reiniciar manualmente, o script já cuida
+  disso em ~1s.
+- **`.ora` sem newline final + `cat` no Makefile**: sempre inclua um `echo`
+  depois do `cat $$expected` no bloco de erro do `Makefile`.
+- **Monte e teste a solução antes de escrever os `.ora`**: evita gerar
+  "gabarito" errado.
+
+## Progresso
+
+{{Lista de checkboxes com data, estilo:
+- [x] AAAA-MM-DD — repositório organizado, AGENTS.md criado.
+- [x] AAAA-MM-DD — exercises/01-... criado e resolvido (conceito X, Y).
+- [ ] exercises/NN-... ← próximo exercício a criar. Descrição breve do que
+      ele deve cobrir.
+Mantenha isso atualizado a cada exercício — é a parte mais importante do
+arquivo para continuidade entre conversas.}}
+
+## Cronograma sugerido
+
+{{Adapte ao tempo disponível até a prova. Fatie por dia/sessão de estudo:
+dia 1 = sintaxe básica de flex/bison; dias seguintes = os tópicos que a
+seção "O que a prova realmente cobra" apontar como prioridade; última
+sessão = simulado no formato real da prova.}}
+
+## Estrutura
+
+```
+{{nome-do-repo}}/
+  AGENTS.md              — este arquivo (fonte de verdade do progresso/roteiro)
+  .gitignore              — ignora binarios/arquivos .tab.c|.tab.h/lexer.c gerados
+  references/
+    README.md             — índice comentado de cada arquivo de referência
+    ...                    — slides, enunciados de provas anteriores (se tiver), etc.
+  exercises/
+    watch.sh               — observador automático de progresso
+    .progress               — índice (0-based) do exercício atual p/ watch.sh
+    01-.../                 — primeiro exercício
+    02-.../
+    ...
+```
+
+Cada exercício roda com:
+
+```bash
+cd exercises/NN-nome
+make test
+```
+
+Ou, de forma automática (estilo `rustlings watch`), de dentro de
+`exercises/`:
+
+```bash
+./watch.sh
+```
+
+O `watch.sh` observa os arquivos `.l`/`.y`/`.c`/`.h` do exercício atual
+(índice guardado em `exercises/.progress`), roda `make test` a cada mudança
+salva, limpa o terminal (inclusive o scrollback) a cada rodada, avança
+automaticamente para o próximo exercício assim que os testes passarem, e
+se auto-reinicia se o próprio `watch.sh` for editado enquanto roda. Se não
+houver mais exercícios com `Makefile` depois do atual, ele fica aguardando
+em vez de encerrar.
